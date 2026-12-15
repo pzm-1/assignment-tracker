@@ -29,7 +29,6 @@ homework_bot/
 1.安装依赖
 请确保你已安装python 3.在终端中运行以下命令安装所需依赖:
 pip install -r requirements.txt
-(如果没有requirements.txt,可以直接运行pip install requests)
 2.初始化数据库
 首次使用,需要初始化数据库
 python main.py init
