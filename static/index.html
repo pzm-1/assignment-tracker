@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作业提醒助手</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 12px; }
+        input, button { padding: 8px; margin: 4px 0; font-size: 16px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+        .done { text-decoration: line-through; color: #999; }
+    </style>
+</head>
+<body>
+    <h2> 我的作业</h2>
+
+    <div>
+        <input id="title" placeholder="作业名称" />
+        <input id="due" type="date" />
+        <button onclick="addTask()">添加</button>
+    </div>
+
+    <ul id="list"></ul>
+
+    <script>
+        async function loadTasks() {
+            const res = await fetch("/api/assignments");
+            const data = await res.json();
+            const ul = document.getElementById("list");
+            ul.innerHTML = "";
+            data.forEach(t => {
+                const li = document.createElement("li");
+                li.innerHTML = `<span class="${t.done ? 'done' : ''}">[${t.course || '无课程'}] ${t.title} - ${t.due_date}</span>
+                                <button onclick="finishTask(${t.id})">${t.done ? '已完成' : '完成'}</button>`;
+                ul.appendChild(li);
+            });
+        }
+
+        async function addTask() {
+            const title = document.getElementById("title").value;
+            const due = document.getElementById("due").value;
+            if (!title || !due) return alert("请填写作业名和日期");
+
+            await fetch("/api/assignments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ course_id: 1, title: title, due_date: due })
+            });
+            document.getElementById("title").value = "";
+            loadTasks();
+        }
+
+        async function finishTask(id) {
+            await fetch(`/api/assignments/${id}/done`, { method: "PATCH" });
+            loadTasks();
+        }
+
+        loadTasks();
+    </script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from database import init_db, list_assignments, add_assignment, mark_done
 from datetime import date
+from pathlib import Path
 
 app = FastAPI()
 
@@ -43,3 +45,7 @@ def create_assignment(item: AssignmentCreate):
 def finish_assignment(assignment_id: int):
     mark_done(assignment_id)
     return {"status": "ok", "message": f"作业 {assignment_id} 已标记完成"}
+
+BASE_DIR = Path(__file__).parent
+
+app.mount("/", StaticFiles(directory=BASE_DIR / "static", html=True), name="static")
