@@ -5,12 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>作业提醒助手</title>
     <style>
-        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 12px; }
-        input, button { padding: 8px; margin: 4px 0; font-size: 16px; }
-        ul { list-style: none; padding: 0; }
-        li { padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
-        .done { text-decoration: line-through; color: #999; }
-    </style>
+    * { box-sizing: border-box; }
+    body {
+        font-family: sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 16px;
+        background: #f7f8fa;
+    }
+    h2 { font-size: 22px; }
+    .form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+    input, button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: #1677ff;
+        color: white;
+        border: none;
+    }
+    ul { list-style: none; padding: 0; }
+    li {
+        background: white;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+    li button {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+    .done { text-decoration: line-through; color: #999; }
+</style>
 </head>
 <body>
     <h2> 我的作业</h2>
@@ -60,3 +100,8 @@
     </script>
 </body>
 </html>
+<div class="form">
+    <input id="title" placeholder="作业名称" />
+    <input id="due" type="date" />
+    <button onclick="addTask()">添加</button>
+</div>
