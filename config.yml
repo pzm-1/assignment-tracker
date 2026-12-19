@@ -1,0 +1,7 @@
+tunnel: def0ea7f-ef06-4f40-b074-78949535c435
+credentials-file: C:\Users\潘子墨\.cloudflared\def0ea7f-ef06-4f40-b074-78949535c435.json
+
+ingress:
+  - hostname: homework.pzm-tracker.top
+    service: http://localhost:8000
+  - service: http_status:404
