@@ -42,3 +42,11 @@ FEISHU_WEBHOOK_URL=你的真实飞书Webhook地址
 3.运行提醒命令
 python main.py remind
 
+##  在线体验
+https://homework.pzm-tracker.top/
+
+##  已知边界
+- 本项目当前运行在本地电脑，通过 Cloudflare Tunnel 临时暴露到公网。
+- 数据保存在本地 SQLite (`data.db`)，关闭服务或换电脑后数据不会自动上云。
+- 当前为演示版，无登录鉴权，所有人可见并可增改作业。
+
